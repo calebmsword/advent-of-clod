@@ -2,8 +2,7 @@ const NUM_DIGITS = 12;
 
 // takes an array of digits 0-9 which represents a base-10 number when read
 // left-to-right and converts the array to that number
-const numberify = (d) =>
-  d.reduce((sum, n, i, a) => sum + 10 ** (a.length - 1 - i) * n, 0);
+const numberify = (d) => d.reduce((sum, n) => sum * 10 + n);
 
 // perform one instance of the greedy step for the ith digit in the resulting
 // voltage.
@@ -29,7 +28,7 @@ const greed = (digits, indices, s, i) => {
 console.time("execution time");
 console.log(
   "sum of max voltages:",
-  Deno.readTextFileSync("day-03-q1-input.txt").split("\r\n").reduce(
+  Deno.readTextFileSync("day-03-q1-input-example.txt").split("\r\n").reduce(
     (sum, s) => {
       const digits = new Array(NUM_DIGITS).fill(-Infinity);
       const indices = new Array(NUM_DIGITS);
